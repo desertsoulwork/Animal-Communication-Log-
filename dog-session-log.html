@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Animal Communication Session Log — Desert Earth</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --stone:   #3D3830;
+    --stone-mid: #6B6355;
+    --stone-soft: #9A9080;
+    --parchment: #EDE8DF;
+    --parchment-dark: #E0D9CE;
+    --sage:    #7A8C6E;
+    --sage-light: #C8D5BF;
+    --sage-pale: #EBF0E7;
+    --warm-white: #F7F3ED;
+    --border: rgba(61,56,48,0.14);
+    --border-mid: rgba(61,56,48,0.24);
+  }
+
+  body {
+    background: var(--warm-white);
+    color: var(--stone);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--stone);
+    color: var(--parchment);
+    text-align: center;
+    padding: 3rem 2rem 2.5rem;
+    position: relative;
+  }
+
+  .header-eyebrow {
+    font-family: 'Jost', sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--stone-soft);
+    margin-bottom: 1rem;
+  }
+
+  header h1 {
+    font-size: clamp(2rem, 6vw, 3rem);
+    font-weight: 300;
+    line-height: 1.15;
+    letter-spacing: 0.01em;
+  }
+
+  header h1 em {
+    font-style: italic;
+    font-weight: 300;
+    color: var(--sage-light);
+  }
+
+  header p {
+    font-family: 'Jost', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--stone-soft);
+    margin-top: 1.25rem;
+  }
+
+  .header-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 1.75rem;
+  }
+
+  .header-divider span {
+    font-family: 'Jost', sans-serif;
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--stone-soft);
+  }
+
+  .header-divider::before,
+  .header-divider::after {
+    content: '';
+    flex: 1;
+    max-width: 60px;
+    height: 0.5px;
+    background: var(--stone-soft);
+    opacity: 0.5;
+  }
+
+  /* ── MAIN ── */
+  main {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 5rem;
+  }
+
+  /* ── SECTION HEADING ── */
+  .section-eyebrow {
+    font-family: 'Jost', sans-serif;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--stone-soft);
+    margin-bottom: 0.4rem;
+  }
+
+  .section-title {
+    font-size: 1.75rem;
+    font-weight: 300;
+    color: var(--stone);
+    margin-bottom: 1.75rem;
+  }
+
+  .section-title em { font-style: italic; color: var(--sage); }
+
+  /* ── FORM CARD ── */
+  .form-card {
+    background: var(--parchment);
+    border: 0.5px solid var(--border);
+    padding: 2rem;
+    margin-bottom: 3rem;
+  }
+
+  .field { margin-bottom: 1.25rem; }
+
+  label {
+    display: block;
+    font-family: 'Jost', sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--stone-mid);
+    margin-bottom: 7px;
+  }
+
+  input[type=text], input[type=date], textarea {
+    width: 100%;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    color: var(--stone);
+    background: var(--warm-white);
+    border: 0.5px solid var(--border-mid);
+    padding: 10px 13px;
+    outline: none;
+    transition: border-color 0.15s;
+    -webkit-appearance: none;
+    border-radius: 0;
+  }
+
+  input[type=text]:focus, input[type=date]:focus, textarea:focus {
+    border-color: var(--sage);
+    background: #fff;
+  }
+
+  textarea { min-height: 90px; resize: vertical; line-height: 1.65; }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  @media (max-width: 480px) { .two-col { grid-template-columns: 1fr; } }
+
+  /* ── TAGS ── */
+  .tag-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+
+  .tag {
+    font-family: 'Jost', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.07em;
+    padding: 5px 13px;
+    border: 0.5px solid var(--border-mid);
+    background: var(--warm-white);
+    color: var(--stone-mid);
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.12s;
+  }
+
+  .tag:hover { border-color: var(--sage); color: var(--sage); }
+  .tag.on { background: var(--sage-pale); border-color: var(--sage); color: var(--stone); }
+
+  /* ── MOOD ── */
+  .mood-row { display: flex; gap: 6px; margin-top: 7px; }
+
+  .mood-btn {
+    flex: 1;
+    padding: 9px 4px;
+    font-size: 19px;
+    background: var(--warm-white);
+    border: 0.5px solid var(--border-mid);
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.12s;
+    line-height: 1;
+    border-radius: 0;
+  }
+
+  .mood-btn:hover { border-color: var(--sage); }
+  .mood-btn.on { background: var(--sage-pale); border-color: var(--sage); border-width: 1px; }
+
+  /* ── SAVE BTN ── */
+  .save-btn {
+    width: 100%;
+    padding: 13px;
+    background: var(--stone);
+    color: var(--parchment);
+    border: none;
+    font-family: 'Jost', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: background 0.15s;
+  }
+
+  .save-btn:hover { background: var(--stone-mid); }
+
+  /* ── LOG SECTION ── */
+  .log-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+
+  .count {
+    font-family: 'Jost', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--stone-soft);
+  }
+
+  .search-bar { margin-bottom: 1.25rem; }
+
+  /* ── ENTRY CARDS ── */
+  .entry {
+    background: var(--parchment);
+    border: 0.5px solid var(--border);
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 8px;
+  }
+
+  .entry-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 10px;
+  }
+
+  .entry-name {
+    font-size: 1.25rem;
+    font-weight: 400;
+    color: var(--stone);
+  }
+
+  .entry-meta {
+    font-family: 'Jost', sans-serif;
+    font-size: 11px;
+    color: var(--stone-soft);
+    letter-spacing: 0.07em;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .del {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--stone-soft);
+    font-size: 14px;
+    padding: 0;
+    transition: color 0.12s;
+  }
+
+  .del:hover { color: #a33; }
+
+  .etags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
+
+  .etag {
+    font-family: 'Jost', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    padding: 3px 10px;
+    background: var(--sage-pale);
+    color: var(--sage);
+    border: 0.5px solid var(--sage-light);
+  }
+
+  .entry-field { margin-bottom: 10px; }
+  .entry-field:last-child { margin-bottom: 0; }
+
+  .efieldlabel {
+    font-family: 'Jost', sans-serif;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--stone-soft);
+    margin-bottom: 4px;
+  }
+
+  .efieldtext {
+    font-size: 15px;
+    color: var(--stone-mid);
+    line-height: 1.6;
+  }
+
+  /* ── EMPTY / EXPORT ── */
+  .empty {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: var(--stone-soft);
+    font-style: italic;
+    font-size: 1.1rem;
+  }
+
+  .export-btn {
+    display: inline-block;
+    margin-top: 1.75rem;
+    font-family: 'Jost', sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--stone-soft);
+    border: 0.5px solid var(--border-mid);
+    padding: 8px 16px;
+    cursor: pointer;
+    background: none;
+    transition: all 0.12s;
+    border-radius: 0;
+  }
+
+  .export-btn:hover { border-color: var(--stone); color: var(--stone); }
+
+  .divider {
+    border: none;
+    border-top: 0.5px solid var(--border);
+    margin: 2.5rem 0;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-eyebrow">Desert Earth</div>
+  <h1>Animal Communication<br><em>Session Log</em></h1>
+  <p>Shelter dog counseling sessions</p>
+  <div class="header-divider"><span>🐾</span></div>
+</header>
+
+<main>
+
+  <div class="section-eyebrow">Record a session</div>
+  <h2 class="section-title">New <em>session</em></h2>
+
+  <div class="form-card">
+
+    <div class="two-col">
+      <div class="field">
+        <label for="dogName">Dog's name</label>
+        <input type="text" id="dogName" placeholder="e.g. Biscuit" />
+      </div>
+      <div class="field">
+        <label for="sessionDate">Date</label>
+        <input type="date" id="sessionDate" />
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Trigger / behavior</label>
+      <div class="tag-grid" id="triggerTags">
+        <span class="tag" data-val="Reactivity">Reactivity</span>
+        <span class="tag" data-val="Anxiety">Anxiety</span>
+        <span class="tag" data-val="Fear response">Fear response</span>
+        <span class="tag" data-val="Aggression">Aggression</span>
+        <span class="tag" data-val="Separation distress">Separation distress</span>
+        <span class="tag" data-val="Shutdown">Shutdown</span>
+        <span class="tag" data-val="Hyperarousal">Hyperarousal</span>
+        <span class="tag" data-val="Avoidance">Avoidance</span>
+      </div>
+      <input type="text" id="customTrigger" placeholder="Or type a custom trigger…" style="margin-top: 8px;" />
+    </div>
+
+    <div class="field">
+      <label>Energy / mood at start</label>
+      <div class="mood-row">
+        <button class="mood-btn" data-mood="1" title="Distressed">😰</button>
+        <button class="mood-btn" data-mood="2" title="Anxious">😟</button>
+        <button class="mood-btn" data-mood="3" title="Neutral">😐</button>
+        <button class="mood-btn" data-mood="4" title="Calm">😌</button>
+        <button class="mood-btn" data-mood="5" title="Relaxed & open">🐾</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="sessionNotes">Session notes</label>
+      <textarea id="sessionNotes" placeholder="What came up during the session? What did the dog communicate?"></textarea>
+    </div>
+
+    <div class="field">
+      <label for="sessionResults">Results / follow-up</label>
+      <textarea id="sessionResults" placeholder="Shifts observed, recommendations, next steps…" style="min-height: 68px;"></textarea>
+    </div>
+
+    <button class="save-btn" onclick="saveEntry()">Save session</button>
+  </div>
+
+  <hr class="divider" />
+
+  <div class="log-header">
+    <div>
+      <div class="section-eyebrow">History</div>
+      <h2 class="section-title" style="margin-bottom:0">Session <em>log</em></h2>
+    </div>
+    <span class="count" id="countBadge">0 sessions</span>
+  </div>
+
+  <div class="search-bar" style="margin-top:1rem">
+    <input type="text" id="searchBox" placeholder="Search by name or keyword…" oninput="render()" />
+  </div>
+
+  <div id="list"></div>
+
+  <button class="export-btn" onclick="exportCSV()">↓ Export to CSV</button>
+
+</main>
+
+<script>
+  let entries = JSON.parse(localStorage.getItem('dogSessionLog') || '[]');
+  let selectedTriggers = [];
+  let selectedMood = null;
+
+  const today = new Date().toISOString().split('T')[0];
+  document.getElementById('sessionDate').value = today;
+
+  document.querySelectorAll('#triggerTags .tag').forEach(tag => {
+    tag.addEventListener('click', () => {
+      const v = tag.dataset.val;
+      if (tag.classList.contains('on')) {
+        tag.classList.remove('on');
+        selectedTriggers = selectedTriggers.filter(t => t !== v);
+      } else {
+        tag.classList.add('on');
+        selectedTriggers.push(v);
+      }
+    });
+  });
+
+  document.querySelectorAll('.mood-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('on'));
+      btn.classList.add('on');
+      selectedMood = btn.dataset.mood;
+    });
+  });
+
+  const moodLabels = {'1':'Distressed','2':'Anxious','3':'Neutral','4':'Calm','5':'Relaxed & open'};
+  const moodEmoji  = {'1':'😰','2':'😟','3':'😐','4':'😌','5':'🐾'};
+
+  function save() { localStorage.setItem('dogSessionLog', JSON.stringify(entries)); }
+
+  function saveEntry() {
+    const name = document.getElementById('dogName').value.trim();
+    const date = document.getElementById('sessionDate').value;
+    const notes = document.getElementById('sessionNotes').value.trim();
+    const results = document.getElementById('sessionResults').value.trim();
+    const custom = document.getElementById('customTrigger').value.trim();
+    if (!name) { document.getElementById('dogName').focus(); return; }
+    if (!notes) { document.getElementById('sessionNotes').focus(); return; }
+    const triggers = [...selectedTriggers];
+    if (custom) triggers.push(custom);
+    entries.unshift({ id: Date.now(), name, date, triggers, mood: selectedMood, notes, results });
+    save();
+    document.getElementById('dogName').value = '';
+    document.getElementById('sessionNotes').value = '';
+    document.getElementById('sessionResults').value = '';
+    document.getElementById('customTrigger').value = '';
+    document.querySelectorAll('#triggerTags .tag').forEach(t => t.classList.remove('on'));
+    document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('on'));
+    selectedTriggers = []; selectedMood = null;
+    document.getElementById('sessionDate').value = today;
+    render();
+  }
+
+  function deleteEntry(id) {
+    if (!confirm('Delete this session?')) return;
+    entries = entries.filter(e => e.id !== id);
+    save(); render();
+  }
+
+  function fmt(d) {
+    if (!d) return '';
+    const [y,m,day] = d.split('-');
+    return `${m}/${day}/${y}`;
+  }
+
+  function render() {
+    const q = document.getElementById('searchBox').value.toLowerCase();
+    const filtered = entries.filter(e =>
+      e.name.toLowerCase().includes(q) ||
+      e.notes.toLowerCase().includes(q) ||
+      (e.results || '').toLowerCase().includes(q) ||
+      e.triggers.some(t => t.toLowerCase().includes(q))
+    );
+    document.getElementById('countBadge').textContent =
+      entries.length === 1 ? '1 session' : `${entries.length} sessions`;
+
+    const list = document.getElementById('list');
+    if (filtered.length === 0) {
+      list.innerHTML = `<div class="empty">No sessions recorded yet —<br>add your first one above.</div>`;
+      return;
+    }
+    list.innerHTML = filtered.map(e => `
+      <div class="entry">
+        <div class="entry-top">
+          <span class="entry-name">${e.name}${e.mood ? ' <span title="' + moodLabels[e.mood] + '">' + moodEmoji[e.mood] + '</span>' : ''}</span>
+          <div class="entry-meta">
+            <span>${fmt(e.date)}</span>
+            <button class="del" onclick="deleteEntry(${e.id})" aria-label="Delete">✕</button>
+          </div>
+        </div>
+        ${e.triggers.length ? `<div class="etags">${e.triggers.map(t=>`<span class="etag">${t}</span>`).join('')}</div>` : ''}
+        <div class="entry-field">
+          <div class="efieldlabel">Session notes</div>
+          <div class="efieldtext">${e.notes}</div>
+        </div>
+        ${e.results ? `<div class="entry-field">
+          <div class="efieldlabel">Results / follow-up</div>
+          <div class="efieldtext">${e.results}</div>
+        </div>` : ''}
+      </div>
+    `).join('');
+  }
+
+  function exportCSV() {
+    if (!entries.length) { alert('No sessions to export yet.'); return; }
+    const rows = [['Date','Dog','Mood','Triggers','Session Notes','Results']];
+    entries.forEach(e => {
+      rows.push([
+        e.date, e.name,
+        e.mood ? moodLabels[e.mood] : '',
+        e.triggers.join('; '),
+        e.notes.replace(/"/g,'""'),
+        (e.results||'').replace(/"/g,'""')
+      ]);
+    });
+    const csv = rows.map(r => r.map(c => `"${c}"`).join(',')).join('\n');
+    const a = document.createElement('a');
+    a.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv);
+    a.download = 'dog-sessions.csv';
+    a.click();
+  }
+
+  render();
+</script>
+</body>
+</html>
